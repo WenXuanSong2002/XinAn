@@ -1,0 +1,696 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #3498db;
+    --success-color: #2ecc71;
+    --warning-color: #e67e22;
+    --text-color: #2c3e50;
+    --bg-color: #f5f6fa;
+    --sidebar-width: 250px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* 顶部导航栏 */
+.top-nav {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.top-nav button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* 主体内容区域 */
+.main-container {
+    display: flex;
+    margin-top: 60px;
+    min-height: calc(100vh - 120px);
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: white;
+    padding: 1rem 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    position: fixed;
+    height: calc(100vh - 120px);
+}
+
+.sidebar-item {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sidebar-item:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.sidebar-item.active {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.sidebar-item i {
+    margin-right: 10px;
+}
+
+/* 内容区样式 */
+.content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+}
+
+.settings-section {
+    display: none;
+}
+
+.settings-section.active {
+    display: block;
+}
+
+.setting-item {
+    background-color: white;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 表单元素样式 */
+select, input[type="text"] {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+}
+
+.path-input {
+    display: flex;
+    gap: 1rem;
+}
+
+.path-input input {
+    flex: 1;
+}
+
+.browse-btn {
+    padding: 0.8rem 1.5rem;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* 开关按钮样式 */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--success-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* 底部信息栏 */
+.bottom-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 1rem;
+    background-color: white;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.bottom-bar button {
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+}
+
+.primary-btn {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.secondary-btn {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.help-btn {
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+/* 密码管理样式 */
+.hint-text {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: block;
+}
+
+.recovery-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.input-group input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* 输入验证样式 */
+.input-group input:invalid {
+    border-color: #e74c3c;
+}
+
+.input-group input:invalid:focus {
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+/* 文件管理样式 */
+.file-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkbox-item:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.checkbox-item i {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+}
+
+.checkbox-item small {
+    display: block;
+    color: #666;
+    font-size: 0.8rem;
+    margin-left: 1.7rem;
+}
+
+.size-limit-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.file-size-limit {
+    width: 100px;
+    text-align: center;
+}
+
+.unit {
+    color: #666;
+}
+
+.size-slider {
+    flex: 1;
+    padding: 0 1rem;
+}
+
+.size-range {
+    width: 100%;
+    height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.size-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.backup-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.switch-with-options {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.backup-options {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+}
+
+/* 界面设置样式 */
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.theme-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.theme-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.theme-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.theme-preview i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.theme-option input:checked + .theme-preview {
+    border-color: var(--accent-color);
+}
+
+.theme-option input:checked + .theme-preview i {
+    opacity: 1;
+}
+
+/* 主题预览样式 */
+.default-theme {
+    background-color: #3498db;
+    color: white;
+}
+
+.dark-theme {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.green-theme {
+    background-color: #27ae60;
+    color: white;
+}
+
+.purple-theme {
+    background-color: #8e44ad;
+    color: white;
+}
+
+.font-size-control {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.font-size-slider {
+    flex: 1;
+}
+
+.size-label {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.size-value {
+    min-width: 50px;
+    text-align: right;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.font-size-preview {
+    background-color: rgba(52, 152, 219, 0.1);
+    padding: 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+
+.font-size-preview p {
+    margin-bottom: 0.5rem;
+    color: #666;
+}
+
+.font-size-preview > * {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* 语言选择样式 */
+.language-select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.language-select:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* 安全设置样式 */
+.auth-settings,
+.log-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-methods,
+.log-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.auto-lock-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.lock-time-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.lock-time-range {
+    width: 100%;
+    height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.lock-time-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.lock-time-value {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.time-value {
+    font-size: 1.2rem;
+}
+
+.log-retention {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+}
+
+.retention-select {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* 复选框项样式扩展 */
+.auth-methods .checkbox-item,
+.log-types .checkbox-item {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-methods .checkbox-item:hover,
+.log-types .checkbox-item:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.auth-methods .checkbox-item i,
+.log-types .checkbox-item i {
+    margin-right: 0.5rem;
+    color: var(--accent-color);
+}
+
+/* 其他设置样式 */
+.update-settings,
+.cache-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.update-info,
+.cache-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.version-info {
+    color: #666;
+}
+
+.cache-size {
+    color: var(--accent-color);
+}
+
+.warning-btn {
+    background-color: var(--warning-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.warning-btn:hover {
+    opacity: 0.9;
+}
+
+.about-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.app-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.app-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.app-details h3 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.version {
+    color: #666;
+    margin: 0.5rem 0;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.developer-info {
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.developer-info h4 {
+    margin: 0 0 1rem 0;
+    color: var(--primary-color);
+}
+
+.developer-info p {
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+}
+
+.developer-info i {
+    color: var(--accent-color);
+    width: 20px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.action-buttons button {
+    flex: 1;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.check-update-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.check-update-btn i {
+    transition: transform 0.3s ease;
+}
+
+.check-update-btn.checking i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+} 

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>AES加密</title>
+    <!-- 指定字符编码为 UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- 引入 CSS 文件 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='demo.css') }}">
+    <!-- 引入 jQuery 库 -->
+    <script src="jquery-3.6.0.min.js"></script>
+    <!-- 引入自定义 JavaScript 文件 -->
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="cls">
+        <h2>AES加密与解密系统</h2>
+        <!-- 加密部分 -->
+        <h3>加密</h3>
+        <div>
+            <label for="plaintext">明文:</label><br>
+            <textarea id="plaintext" rows="4" cols="50"></textarea>
+        </div>
+        <br>
+        <div>
+            <label for="key">密钥:</label><br>
+            <input type="text" id="key" size="50">
+        </div>
+        <br>
+        <button onclick="encrypt()">加密</button>
+        <br><br>
+        <div>
+            <label for="ciphertext">密文:</label><br>
+            <textarea id="ciphertext" rows="4" cols="50" readonly></textarea>
+        </div>
+        <div>
+            <label for="iv">初始向量:</label><br>
+            <textarea id="iv" rows="4" cols="50" readonly></textarea>
+        </div>
+        <!-- 解密部分 -->
+        <h3>解密</h3>
+        <div>
+            <label for="decryptCiphertext">待解密的密文:</label><br>
+            <textarea id="decryptCiphertext" rows="4" cols="50"></textarea>
+        </div>
+        <br>
+        <div>
+            <label for="decryptKey">解密密钥:</label><br>
+            <input type="text" id="decryptKey" size="50">
+        </div>
+        <br>
+        <div>
+            <label for="decryptIv">解密初始向量:</label><br>
+            <textarea id="decryptIv" rows="4" cols="50"></textarea>
+        </div>
+        <br>
+        <button onclick="decrypt()">解密</button>
+        <br><br>
+        <div>
+            <label for="decryptedText">解密后的明文:</label><br>
+            <textarea id="decryptedText" rows="4" cols="50" readonly></textarea>
+        </div>
+    </div>
+</body>
+
+
+</html>

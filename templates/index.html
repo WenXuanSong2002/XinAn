@@ -1,10 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信安加密</title>
+    <!-- 引用 CSS 文件 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-$END$
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>信安加密</h1>
+            </div>
+            <div class="menu">
+                <button class="menu-btn">文件</button>
+                <button class="menu-btn">帮助</button>
+                <button class="menu-btn">关于</button>
+                <button class="exit-btn"><i class="fas fa-sign-out-alt"></i> 退出</button>
+            </div>
+            
+            <div class="auth-status">
+                <i class="fas fa-user-circle"></i>
+                <div class="user-info">
+                    <span id="currentUsername"></span>
+                    <small id="lastLogin"></small>
+                </div>
+                <button class="logout-btn" onclick="authService.logout()">
+                    <i class="fas fa-sign-out-alt"></i> 退出
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧导航栏 -->
+            <nav class="sidebar">
+                <ul>
+                    <li class="active"><i class="fas fa-folder"></i> 文件管理</li>
+                    <li><a href="{{ url_for('encrypt') }}"><i class="fas fa-lock"></i> 加密</a></li>
+                    <li><a href="{{ url_for('decrypt') }}"><i class="fas fa-unlock"></i> 解密</a></li>
+                    <li><a href="{{ url_for('key') }}"><i class="fas fa-key"></i> 密钥管理</a></li>
+                    <li><a href="{{ url_for('setting') }}"><i class="fas fa-cog"></i> 设置</a></li>
+                    <li><i class="fas fa-question-circle"></i> 帮助</li>
+                </ul>
+            </nav>
+
+            <!-- 右侧内容区域 -->
+            <main class="content">
+                <!-- 文件管理界面 -->
+                <div class="panel" id="fileManagement">
+                    <h2>文件管理</h2>
+                    <div id="errorMessages" class="error-messages"></div>
+                    <div id="progressMessages" class="progress-messages"></div>
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索文件...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="file-actions">
+                            <label class="primary-btn upload-btn">
+                                <i class="fas fa-upload"></i> 上传文件
+                                <input type="file" id="fileUpload" multiple style="display: none">
+                            </label>
+                            <button class="primary-btn" id="selectAllBtn">
+                                <i class="fas fa-check-square"></i> 全选
+                            </button>
+                            <button class="primary-btn" id="batchEncryptBtn" disabled>
+                                <i class="fas fa-lock"></i> 批量加密
+                            </button>
+                            <button class="primary-btn" id="batchDecryptBtn" disabled>
+                                <i class="fas fa-unlock"></i> 批量解密
+                            </button>
+                            <button class="danger-btn" id="batchDeleteBtn" disabled>
+                                <i class="fas fa-trash"></i> 批量删除
+                            </button>
+                        </div>
+                    </div>
+                    <div class="file-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th width="40px">
+                                        <input type="checkbox" id="selectAll">
+                                    </th>
+                                    <th class="sortable" data-sort="name">
+                                        文件名 <i class="fas fa-sort"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="type">
+                                        类型 <i class="fas fa-sort"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="size">
+                                        大小 <i class="fas fa-sort"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="date">
+                                        修改日期 <i class="fas fa-sort"></i>
+                                    </th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fileTableBody">
+                                <!-- JavaScript将动态填充此处 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <!-- 加密对话框 -->
+    <div id="encryptDialog" class="modal">
+        <div class="modal-content">
+            <h3>文件加密</h3>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="encryptPassword" class="password-input">
+                    <div class="password-strength"></div>
+                </div>
+                <div class="form-group">
+                    <label>确认密码</label>
+                    <input type="password" id="confirmEncryptPassword" class="password-input">
+                </div>
+                <div class="password-requirements">
+                    密码要求：
+                    <ul>
+                        <li>至少8个字符</li>
+                        <li>包含大小写字母</li>
+                        <li>包含数字</li>
+                        <li>包含特殊字符</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn" id="confirmEncrypt">确认加密</button>
+                <button class="secondary-btn" id="cancelEncrypt">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 解密对话框 -->
+    <div id="decryptDialog" class="modal">
+        <div class="modal-content">
+            <h3>文件解密</h3>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="decryptPassword" class="password-input">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn" id="confirmDecrypt">确认解密</button>
+                <button class="secondary-btn" id="cancelDecrypt">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加文件预览对话框 -->
+    <div id="previewDialog" class="modal">
+        <div class="modal-content preview-content">
+            <div class="modal-header">
+                <h3>文件预览</h3>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="previewContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关于对话框 -->
+    <div id="aboutDialog" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>关于数据安全卫士</h3>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <div class="app-info">
+                        <i class="fas fa-shield-alt"></i>
+                        <h2>数据安全卫士</h2>
+                        <p class="version">版本 1.0.0</p>
+                    </div>
+                    <p class="description">
+                        数据安全卫士是一款专业的文件加密工具，为您的数据提供强大的保护。
+                        使用业界标准的AES-GCM加密算法，确保您的文件安全。
+                    </p>
+                    <div class="features">
+                        <h4>主要功能：</h4>
+                        <ul>
+                            <li>文件加密与解密</li>
+                            <li>批量文件处理</li>
+                            <li>安全密钥管理</li>
+                            <li>文件完整性验证</li>
+                        </ul>
+                    </div>
+                    <div class="copyright">
+                        <p>© 2024 数据安全卫士. 保留所有权利。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/crypto-utils.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script>
+        function goToKeyPage() {
+            window.location.href = "{{ url_for('key') }}";
+        }
+    </script>
 </body>
 </html>

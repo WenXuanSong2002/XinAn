@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解密页面</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/decrypt.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="decrypt-container">
+        <h2 class="decrypt-title">解密</h2>
+        <div class="algorithm-cards">
+            <!-- AES解密卡片 -->
+            <div class="algorithm-card clickable" data-algorithm="AES">
+                <div class="algorithm-icon">
+                    <i class="fas fa-shield-alt" onclick="redirectToPage(this)" data-href="aes_decrypt.html"></i> <!-- 盾牌图标 -->
+                </div>
+                <h3 class="algorithm-title">AES解密</h3>
+                <p class="algorithm-desc">高级加密标准，安全性高，适用于各类文件</p>
+                <a href="{{ url_for('decrypt_aes') }}" class="button">立即解密</a>
+            </div>
+
+            <!-- SM1解密卡片 -->
+            <div class="algorithm-card clickable" data-algorithm="SM1">
+                <div class="algorithm-icon">
+                    <i class="fas fa-lock" onclick="redirectToPage(this)" data-href="sm1_decrypt.html"></i> <!-- 锁图标 -->
+                </div>
+                <h3 class="algorithm-title">SM1解密</h3>
+                <p class="algorithm-desc">国密算法，适用于商用密码应用</p>
+                <a href="decrypt_sm1.html" class="button">立即解密</a>
+            </div>
+
+            <!-- IVLBC解密卡片 -->
+            <div class="algorithm-card" data-algorithm="IVLBC">
+                <div class="algorithm-icon">
+                    <i class="fas fa-random" onclick="redirectToPage(this)" data-href="ivlbc_decrypt.html"></i> <!-- 随机图标 -->
+                </div>
+                <h3 class="algorithm-title">IVLBC解密</h3>
+                <p class="algorithm-desc">轻量级分组密码，适用于资源受限环境</p>
+                <a href="decrypt_IVLBC.html" class="button">立即解密</a>
+            </div>
+
+            <!-- SM4解密卡片 -->
+            <div class="algorithm-card clickable" data-algorithm="SM4">
+                <div class="algorithm-icon">
+                    <i class="fas fa-key" onclick="redirectToPage(this)" data-href="sm4_decrypt.html"></i> <!-- 钥匙图标 -->
+                </div>
+                <h3 class="algorithm-title">SM4解密</h3>
+                <p class="algorithm-desc">国密分组密码算法，适用于无线通信</p>
+                <a href="{{ url_for('decrypt_sm4') }}" class="button">立即解密</a>
+            </div>
+
+            <!-- Shadow解密卡片 -->
+            <div class="algorithm-card" data-algorithm="Shadow">
+                <div class="algorithm-icon">
+                    <i class="fas fa-user-secret" onclick="redirectToPage(this)" data-href="shadow_decrypt.html"></i> <!-- 神秘人图标 -->
+                </div>
+                <h3 class="algorithm-title">Shadow解密</h3>
+                <p class="algorithm-desc">影子加密算法，提供双重保护机制</p>
+                <a href="decrypt_shadow.html" class="button">立即解密</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/decrypt.js') }}"></script>
+</body>
+</html>
